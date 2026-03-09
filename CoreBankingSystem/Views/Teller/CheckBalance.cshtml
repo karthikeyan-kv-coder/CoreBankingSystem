@@ -1,0 +1,18 @@
+﻿
+<h2>Check Balance</h2>
+
+<form method="post">
+
+    Account Number:
+    <input type="text" name="accountNumber" />
+
+    <br /><br />
+
+    <button type="submit">Check Balance</button>
+
+</form>
+
+@if (ViewBag.Balance != null)
+{
+    <h3>Balance: @ViewBag.Balance</h3>
+}

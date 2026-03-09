@@ -1,0 +1,64 @@
+﻿@model CoreBankingSystem.Models.User
+
+<div style="width:400px;margin:auto;margin-top:80px;background:#f0f6ff;padding:30px;border-radius:10px;box-shadow:0 10px 20px rgba(0,0,0,0.2);">
+
+    <h2 style="text-align:center">Create User</h2>
+
+    @Html.ValidationSummary(true, "", new { style = "color:red" })
+
+    @if (ViewBag.Error != null)
+    {
+        <div style="color:red;font-weight:bold;text-align:center;margin-bottom:15px">
+            @ViewBag.Error
+        </div>
+    }
+
+    @using (Html.BeginForm())
+    {
+
+        <div style="margin-top:15px">
+            <label>Username</label>
+            <br />
+            @Html.TextBoxFor(m => m.Username, new { required = "required", style = "width:100%;padding:8px" })
+            @Html.ValidationMessageFor(m => m.Username, "", new { style = "color:red" })
+        </div>
+
+        <div style="margin-top:15px">
+            <label>Password</label>
+            <br />
+            @Html.PasswordFor(m => m.PasswordHash, new { required = "required", style = "width:100%;padding:8px" })
+            @Html.ValidationMessageFor(m => m.PasswordHash, "", new { style = "color:red" })
+        </div>
+
+        <div style="margin-top:15px">
+            <label>Role</label>
+            <br />
+            @Html.DropDownListFor(m => m.Role,
+            new SelectList(new[] { "Admin", "Manager", "Teller" }),
+            "--Select Role--",
+            new { required = "required", style = "width:100%;padding:8px" })
+
+            @Html.ValidationMessageFor(m => m.Role, "", new { style = "color:red" })
+        </div>
+
+        <div style="margin-top:15px">
+            <label>Branch Id</label>
+            <br />
+            @Html.TextBoxFor(m => m.BranchId,
+            new { required = "required", type = "number", min = "1", style = "width:100%;padding:8px" })
+
+            @Html.ValidationMessageFor(m => m.BranchId, "", new { style = "color:red" })
+        </div>
+
+        <br />
+
+        <div style="text-align:center">
+            <button type="submit"
+                    style="background:#4e73df;color:white;padding:10px 25px;border:none;border-radius:6px;">
+                Create User
+            </button>
+        </div>
+
+    }
+
+</div>

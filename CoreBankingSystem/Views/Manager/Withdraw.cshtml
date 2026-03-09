@@ -1,0 +1,22 @@
+﻿<h2>Withdraw Money</h2>
+
+@using (Html.BeginForm())
+{
+    <div>
+        Account Number
+        <input type="text" name="accountNumber" />
+    </div>
+
+    <div>
+        Amount
+        <input type="text" name="amount" />
+    </div>
+
+    <br />
+
+    <button type="submit">Withdraw</button>
+}
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}

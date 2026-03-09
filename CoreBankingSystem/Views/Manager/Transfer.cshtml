@@ -1,0 +1,32 @@
+﻿<h2>Transfer Money</h2>
+
+@using (Html.BeginForm())
+{
+
+    <div class="mb-3">
+        From Account
+        <br>
+        <input type="text" name="fromAccount" />
+    </div>
+
+    <br>
+
+    <div>
+        To Account
+        <br>
+        <input type="text" name="toAccount" />
+    </div>
+
+    <br>
+
+    <div>
+        Amount
+        <br>
+        <input type="text" name="amount" />
+    </div>
+
+    <br>
+
+    <button type="submit">Transfer</button>
+
+}

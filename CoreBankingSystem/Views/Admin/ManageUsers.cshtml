@@ -1,0 +1,36 @@
+﻿
+@model List<CoreBankingSystem.Models.User>
+
+<div style="text-align:center"><h2>Manage Users</h2></div>
+
+<a href="/Admin/CreateUser"
+   style="padding:20px 30px; background:#343a40; color:white; text-decoration:none; border-radius:8px;">
+    ADD NEW USER
+</a>
+
+
+<br />
+<br />
+
+<table border="1" style="width:100%; border-collapse:collapse;">
+
+    <tr style="background:#343a40; color:white;">
+        <th>User ID</th>
+        <th>Username</th>
+        <th>Role</th>
+        <th>Branch</th>
+        <th>Status</th>
+    </tr>
+
+    @foreach (var user in Model)
+    {
+        <tr>
+            <td>@user.UserId</td>
+            <td>@user.Username</td>
+            <td>@user.Role</td>
+            <td>@user.BranchId</td>
+            <td>@user.IsActive</td>
+        </tr>
+    }
+
+</table>

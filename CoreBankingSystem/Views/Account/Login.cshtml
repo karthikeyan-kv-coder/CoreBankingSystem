@@ -1,0 +1,57 @@
+﻿@model CoreBankingSystem.ViewModels.LoginViewModel
+
+<div style="width: 350px; margin: auto; margin-top: 80px; background:#f0f6ff; padding: 30px; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+
+    <h1 style="text-align:center";>Bank Login</h1>
+
+    @if (ViewBag.Error != null)
+    {
+        <div style="color:red;text-align:center;font-weight:bold;">
+            @ViewBag.Error
+        </div>
+    }
+
+    <br>
+
+    @using (Html.BeginForm())
+    {
+
+        <div>
+           <h5 style="text-align:center";>Username</h5> 
+            <br>
+            @Html.TextBoxFor(m => m.Username, new { required = "required" })
+        </div>
+
+        <br>
+
+
+        <div>
+            <h5 style="text-align:center" ;>Password</h5>
+            <br>
+            @Html.PasswordFor(m => m.Password, new { id = "password", required = "required" })
+            <br>
+            <div style="text-align:center">Show Password</div>
+            <input type="checkbox" onclick="togglePassword()">
+        </div>
+        <br>
+
+        <div style="text-align:center;">
+            <button type="submit" style="background:#4e73df;color:white;padding:10px 25px;border:none;border-radius:6px;">
+                Login
+            </button>
+        </div>
+
+        <script>
+            function togglePassword() {
+                var x = document.getElementById("password");
+                if (x.type === "password") {
+                    x.type = "text";
+                } else {
+                    x.type = "password";
+                }
+            }
+        </script>
+    }
+
+</div>
+    

@@ -1,0 +1,36 @@
+﻿@model List<CoreBankingSystem.Models.Transaction>
+
+<h2>Transaction History</h2>
+
+<form method="get">
+    Account Number:
+    <input type="text" name="accountNumber" />
+    <button type="submit">Search</button>
+</form>
+
+<br />
+
+<table border="1" style="width:100%; border-collapse:collapse;">
+
+    <tr style="background:#343a40; color:white;">
+        <th>ID</th>
+        <th>From Account</th>
+        <th>To Account</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Date</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.TransactionId</td>
+            <td>@item.FromAccount</td>
+            <td>@item.ToAccount</td>
+            <td>@item.TransactionType</td>
+            <td>@item.Amount</td>
+            <td>@item.TransactionDate</td>
+        </tr>
+    }
+
+</table>

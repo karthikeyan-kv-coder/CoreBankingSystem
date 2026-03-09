@@ -1,0 +1,108 @@
+﻿@model CoreBankingSystem.Models.Customer
+
+<div style="width:420px;margin:auto;margin-top:80px;background:#f5f7fa;padding:30px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,0.25);">
+
+    <h2 style="text-align:center">Create Customer</h2>
+
+    @if (ViewBag.CIF != null)
+    {
+        <div style="color:green;font-weight:bold;text-align:center;margin-bottom:20px">
+            Customer Created Successfully! CIF Number : <b>@ViewBag.CIF</b>
+        </div>
+    }
+
+
+    @if (ViewBag.Error != null)
+    {
+        <div style="color:red;font-weight:bold;text-align:center;margin-bottom:20px">
+            @ViewBag.Error
+        </div>
+    }
+
+    @using (Html.BeginForm())
+    {
+        @Html.ValidationSummary(true, "", new { style = "color:red" })
+
+        <div style="margin-top:15px">
+            <label>Full Name</label>
+            <br />
+            @Html.TextBoxFor(m => m.FullName, new { required = "required", style = "width:100%;padding:8px" })
+        </div>
+
+        <div style="margin-top:15px">
+            <label>PAN Number</label>
+            <br />
+        </div>
+
+
+        @Html.TextBoxFor(m => m.PAN,
+  new
+       {
+      required = "required",
+      pattern = "[A-Z]{5}[0-9]{4}[A-Z]{1}",
+      title = "PAN must be like ABCDE1234F",
+      style = "width:100%;padding:8px"
+  })
+        @Html.ValidationMessageFor(m => m.PAN, "", new { style = "color:red" })
+
+        @Html.ValidationMessageFor(m => m.PAN, "", new { style = "color:red" })
+
+        <div style="margin-top:15px">
+            <label>Aadhaar Number</label>
+            <br />
+
+            @Html.TextBoxFor(m => m.Aadhaar,
+            new
+                {
+                    required = "required",
+                pattern = "[0-9]{12}",
+                title = "Aadhaar must contain 12 digits",
+                style = "width:100%;padding:8px"
+            })
+
+
+            @Html.ValidationMessageFor(m => m.Aadhaar, "", new { style = "color:red" })
+        </div>
+
+        <div style="margin-top:15px">
+            <label>Phone</label>
+            <br />
+            @Html.TextBoxFor(m => m.Phone,
+        new { required = "required", pattern = "[0-9]{10}", title = "Phone must be 10 digits", style = "width:100%;padding:8px" })
+
+            @Html.ValidationMessageFor(m => m.Phone, "", new { style = "color:red" })
+        </div>
+
+        <div style="margin-top:15px">
+            <label>Email</label>
+            <br />
+            @Html.TextBoxFor(m => m.Email,
+            new { required = "required", type = "email", style = "width:100%;padding:8px" })
+        </div>
+
+        <div style="margin-top:15px">
+            <label>Date Of Birth</label>
+            <br />
+            @Html.TextBoxFor(m => m.DateOfBirth,
+            new { required = "required", type = "date", style = "width:100%;padding:8px" })
+        </div>
+
+        <div style="margin-top:15px">
+            <label>Branch Id</label>
+            <br />
+            @Html.TextBoxFor(m => m.BranchId,
+            new { required = "required", type = "number", min = "1", style = "width:100%;padding:8px" })
+        </div>
+
+        <br />
+
+        <div style="text-align:center">
+            <button type="submit"
+                    style="background:#4e73df;color:white;padding:10px 25px;border:none;border-radius:6px;">
+                Create Customer
+            </button>
+        </div>
+
+    }
+
+</div>
